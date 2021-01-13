@@ -8,7 +8,7 @@ Make sure to install python3 and the following modules (e.g. via pip):
 ```
 bottle gevent patreon pony webtest
 ```
-**Note:** Installing `webtes` is optional (only necessary for unit testing during development).
+**Note:** Installing `webtest` is optional (only necessary for unit testing during development).
 
 ## Settings
 
