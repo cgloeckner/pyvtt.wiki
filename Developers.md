@@ -14,4 +14,10 @@ The VTT is driven by an instance of the `Engine` class, which holds various subs
 * Patreon-Auth-API based on Patreon's OAuth API
 * E-Mail-Notification for unhandled exceptions based on python's `smtplib` module
 
-The Client is driven by jQuery and runs party on WebSockets.
+The Web-Client is created using bottle's template API and jQuery. The most in-game-operations (such as moving tokens arond) are done via WebSockets, other tasks are mostly performed using Ajax requests.
+
+Each game client holds its WebSocket until the game session is quit, so each of those sockets is handled by a Greenlet (see python's `gevent` module).
+
+## Database Design
+
+There is a main database holding all GMs. Each GM also has his own database with all of his games, their scenes and existing tokens. Furthermore there is a directory dedicated for each GM with all the image data. So games are uniquely identified by a pair of GM- and Game-URL.
