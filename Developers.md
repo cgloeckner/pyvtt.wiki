@@ -23,3 +23,9 @@ Each game client holds its WebSocket until the game session is quit, so each of 
 ## Database Design
 
 There is a main database holding all GMs. Each GM also has his own database with all of his games, their scenes and existing tokens. Furthermore there is a directory dedicated for each GM with all the image data. So games are uniquely identified by a pair of GM- and Game-URL.
+
+## Developers Login
+
+Inside the `settings.json`, make sure to set `"type": ""` within the `login`-section to enable the non-register-just-login-mode. You can quickly generate a new GM without relying on Patreon Auth.
+
+**Note:** The GM's session id is stored on the browser's cache. Once it is reset, you cannot re-access your GM account (but you can query the session id form the SQLite database using e.g. `sqlitebrowser` or similar tools).
