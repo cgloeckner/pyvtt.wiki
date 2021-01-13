@@ -1,7 +1,7 @@
 # Table of content
 
-* [Users Section](users.md)
-  * [Players Section](users/players.md)
-  * [Game Masters Section](users/gms.md)
-* [Admins Section](admins.md)
-* [Developers Section](devs.md)
+* Users Section
+  * [Players Section](players)
+  * [Game Masters Section](gms)
+* [Admins Section](admins)
+* [Developers Section](devs)
