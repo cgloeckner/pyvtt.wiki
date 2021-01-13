@@ -15,3 +15,7 @@ A game can also be exported (see below) or deleted. Another option is to kick al
 When logged in as a GM, there is a dropdown menu showing you scenes. You can create a new scene, duplicate an existing one, delete a scene and just plain switching to another scenes. Once you switch scene, your players are moved there too.
 
 Creating a new scene creates a blank scene without anything. Duplicating copies everything except the background image, so it can be set.
+
+## Exporting Games
+
+You can export a single game as a ZIP-file containing all scenes and their tokens as well as images in use. Later you can import this game by dragging into the GM's upload area (see above on starting a game). Again the game's URL can be customized or left empty for a random one.
