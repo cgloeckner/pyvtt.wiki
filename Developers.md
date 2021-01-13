@@ -1,5 +1,7 @@
 # Developers Documentation
 
+You are here to understand implementation details in order to improve or modify.
+
 ## Software in Use
 
 This software written in Python3 (mainly with 3.8.5) and is designed to be run on Linux-based system (main target is Linux Ubuntu, mostly developed and tested on Ubuntu 20.04 LTS). It serves as a HTTP(S) WSGI-based webserver using bottle and gevent. The database is driven by pony and several SQLite databases.
