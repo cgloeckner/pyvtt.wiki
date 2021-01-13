@@ -2,6 +2,6 @@
 
 * Users Section
   * [Players](Players)
-  * [GMs](gms)
-* [Admins](admins)
-* [Developers](devs)
+  * [GMs](Game-Masters)
+* [Admins](Administrators)
+* [Developers](Developers)
