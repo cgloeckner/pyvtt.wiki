@@ -1,0 +1,107 @@
+# Administrators Documentation
+
+You are here in order to run your own VTT instance. This documentation is based on using Ubuntu-based systems.
+
+## Requirements
+
+Make sure to install python3 and the following modules (e.g. via pip):
+```
+bottle gevent patreon pony webtest
+```
+**Note:** Installing `webtes` is optional (only necessary for unit testing during development).
+
+## Settings
+
+All data of your VTT are stored inside `./local/share/pyvtt`, including your settings.
+
+Here is an example for a `settings.json`:
+
+```json
+{
+	"title": "MYVTT", 
+	"expire": 2592000,
+	"file_limit": {
+		"token"      : 2,
+		"background" : 10,
+		"game"       : 15
+	},
+	"links": [
+		{
+			"label" : "ROADMAP",
+			"url"   : "/static/roadmap.html"
+		}, {
+			"label" : "TERMS",
+			"url"   : "/static/terms.html"
+		}
+	],
+	"shards": [
+		"http://primary.my-vtt.com",
+		"http://secondary.my-vtt.com"
+	],
+	"hosting": {
+		"domain": "primary.my-vtt.com",
+		"port": 80,
+		"socket": "",
+		"ssl": false
+	},
+	"login": {
+		"type": "patreon",
+		"client_id": "see-patreons-oauth-docs-for-more",
+		"client_secret": "especially-this-one-is-pretty-secret",
+		"whitelist": [],
+		"min_pledge": 0
+	},
+	"notify": {
+		"type": "email",
+		"host": "smtp.my-mail.whatever",
+		"port": "587",
+		"sender": "my-vtt@my-mail.whatever",
+		"user": "my-vtt",
+		"password": "your-secret-password"
+	}
+}
+```
+
+* `title`: Title of your VTT, shown in the HTML `title`
+* `expire`: Timeout until a GM or game is expired and can be deleted by the cleanup script
+* `file_limit`: Specifies maximum file sizes for `token`s, `background`s and `game`s (ZIP). All numbers are referring MiB.
+* `links`: A list of optional elements for the HTML footer (e.g. use for legal notice)
+* `shards`: A list of optional servers. This is useful to build a status-page if you're running multiple VTT-servers
+* `hosting`: Provides your your `domain` and `port`. It can also be ran using a unix `socket`. Optional `SSL` (only if run directly) requires certificates
+* `login`: Specifies you GMs register and login to your VTT. If type is `""` the developer login is enabled. Mostly use your Patreon API-Keys here.
+* `notify`: Specifies how and who is notified about exceptions. If `type` is `""` bottle will catch all exceptions and write to the standard output. Mostly configurate an E-Mail-Box here (**Note:** googlemail-addresses require to disable some security options in order to allow login via a python script)
+
+### FancyURL generation
+
+In order to use the FancyURL generator, you'll need a `fancyurl` directory inside your settings directory. Place `adjectives.txt`, `nouns.txt` and `verbs.txt` with words there (separated by `\n`).
+
+## Running your VTT
+
+### Running directly
+
+Just run `./vtt.py` with optional arguments:
+
+```
+Commandline args:
+    --debug       Starts in debug mode.
+    --quiet       Starts in quiet mode.
+    --local-gm    Starts in local-GM-mode.
+    --localhost   Starts in localhost mode.
+
+Debug Mode:     Enables debug level logging.
+Quiet Mode:     Disables verbose outputs.
+Local-GM Mode:  Replaces `localhost` in all created links by the public ip.
+Localhost Mode: Restricts server for being used via localhost only. CANNOT BE USED WITH --local-gm
+```
+
+**Note:** `--local-gm` cannot be used with a Patreon configuration.
+
+If you want to use SSL when running directly, make sure to place a SSL certificate and privatekey inside your setting's `ssl`-directory and name them `cacert.pem` and `privkey.pem`.
+
+### Deployment with a server
+
+tba since (not working for me atm)
+
+### Auth via Patreon
+
+In order to allow GMs to auth via Patreon's OAuth mechanism, you'll need a set of Patreon API-Keys. The `whitelist` is a list of optional Patreon-User-IDs which are granted access despite they are reaching the `min_pledge` (in cents) or not.
