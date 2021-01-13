@@ -98,10 +98,18 @@ Localhost Mode: Restricts server for being used via localhost only. CANNOT BE US
 
 If you want to use SSL when running directly, make sure to place a SSL certificate and privatekey inside your setting's `ssl`-directory and name them `cacert.pem` and `privkey.pem`.
 
-### Deployment with a server
+### Deployment with nginx
 
-tba since (not working for me atm)
+Customize your nginx configuration and run it:
+```
+nginx -c /path/to/vtt-nginx.conf
+```
+**Note:** The demo-configuration is still bugy.
 
 ### Auth via Patreon
 
 In order to allow GMs to auth via Patreon's OAuth mechanism, you'll need a set of Patreon API-Keys. The `whitelist` is a list of optional Patreon-User-IDs which are granted access despite they are reaching the `min_pledge` (in cents) or not. Note to drop your port number from your URL if it iss a standard-port like 80 or 443 (not include it if you are testing on e.g. 8080, else Patreon login will result in mismatching redirect URIs.
+
+## Cleaning the database
+
+To cleanup the database from expired records, stop the VTT, run `cleanup.py` and restart the VTT then.
