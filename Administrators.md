@@ -94,7 +94,7 @@ Local-GM Mode:  Replaces `localhost` in all created links by the public ip.
 Localhost Mode: Restricts server for being used via localhost only. CANNOT BE USED WITH --local-gm
 ```
 
-**Note:** `--local-gm` cannot be used with a Patreon configuration.
+**Note:** `--local-gm` ignores the `login` settings and defaults to the developer's login mechanics.
 
 If you want to use SSL when running directly, make sure to place a SSL certificate and privatekey inside your setting's `ssl`-directory and name them `cacert.pem` and `privkey.pem`.
 
@@ -104,4 +104,4 @@ tba since (not working for me atm)
 
 ### Auth via Patreon
 
-In order to allow GMs to auth via Patreon's OAuth mechanism, you'll need a set of Patreon API-Keys. The `whitelist` is a list of optional Patreon-User-IDs which are granted access despite they are reaching the `min_pledge` (in cents) or not.
+In order to allow GMs to auth via Patreon's OAuth mechanism, you'll need a set of Patreon API-Keys. The `whitelist` is a list of optional Patreon-User-IDs which are granted access despite they are reaching the `min_pledge` (in cents) or not. Note to drop your port number from your URL if it iss a standard-port like 80 or 443 (not include it if you are testing on e.g. 8080, else Patreon login will result in mismatching redirect URIs.
