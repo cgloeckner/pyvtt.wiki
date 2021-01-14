@@ -100,11 +100,49 @@ If you want to use SSL when running directly, make sure to place a SSL certifica
 
 ### Deployment with nginx
 
-Customize your nginx configuration and run it:
+Example nginx configuration using a unixsocket:
 ```
-nginx -c /path/to/vtt-nginx.conf
+daemon off;
+
+error_log /tmp/vtt-nginx-error.log warn;
+pid /tmp/vtt-nginx.pid;
+
+events {}
+
+http {
+	map $http_upgrade $connection_upgrade {
+		default upgrade;
+		''      close;
+	}
+
+	access_log /tmp/vtt-nginx-access.log;
+	
+	upstream vtt {
+		server unix:/tmp/vtt.sock fail_timeout=0;
+	}
+	
+	server {
+		listen 8080;
+		server_name localhost;
+		
+		try_files $uri @vtt;
+		
+		location @vtt {
+			proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+			proxy_set_header X-Forwarded-Proto $scheme;
+			proxy_set_header Host $http_host; 
+			proxy_http_version 1.1;
+			proxy_set_header Upgrade $http_upgrade;
+			proxy_set_header Connection $connection_upgrade;
+			
+			proxy_redirect off;
+			proxy_pass http://vtt;
+		}
+	}
+}
 ```
-**Note:** The demo-configuration is still bugy.
+
+**Note:** This configuration isn't well tested and not used by the author yet.
 
 ### Auth via Patreon
 
