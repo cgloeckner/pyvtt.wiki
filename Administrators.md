@@ -23,7 +23,8 @@ Here is an example for a `settings.json`:
 	"file_limit": {
 		"token"      : 2,
 		"background" : 10,
-		"game"       : 15
+		"game"       : 15,
+		"music"      : 10
 	},
 	"links": [
 		{
