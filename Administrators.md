@@ -26,6 +26,7 @@ Here is an example for a `settings.json`:
 		"game"       : 15,
 		"music"      : 10
 	},
+	"playercolors": ["#C52828", "#13AA4F", "#ECBC15", "#7F99C7", "#9251B7", "#797A90", "#80533F", "#21A0B7"],
 	"links": [
 		{
 			"label" : "ROADMAP",
