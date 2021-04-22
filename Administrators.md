@@ -6,7 +6,7 @@ You are here in order to run your own VTT instance. This documentation is based 
 
 Make sure to install python3 and the following modules (e.g. via pip):
 ```
-bottle gevent geventwebsocket patreon pony psutil pillow webtest pytest 
+bottle gevent geventwebsocket patreon pony psutil pillow webtest emoji-country-flag pytest 
 ```
 **Note:** Installing `webtest` and `pytest` are optional (only necessary for unit testing during development).
 
