@@ -44,7 +44,9 @@ Here is an example for a `settings.json`:
 		"domain": "primary.my-vtt.com",
 		"port": 80,
 		"socket": "",
-		"ssl": false
+		"ssl": false,
+		"hosting_url": "https://primary.my-vtt.com",
+		"hosting_websocket_url": "wss://primary.my-vtt.com/websocket"
 	},
 	"login": {
 		"type": "patreon",
@@ -69,7 +71,7 @@ Here is an example for a `settings.json`:
 * `file_limit`: Specifies maximum file sizes for `token`s, `background`s and `game`s (ZIP). All numbers are referring MiB.
 * `links`: A list of optional elements for the HTML footer (e.g. use for legal notice)
 * `shards`: A list of optional servers. This is useful to build a status-page if you're running multiple VTT-servers
-* `hosting`: Provides your your `domain` and `port`. It can also be ran using a unix `socket`. Optional `SSL` (only if run directly) requires certificates
+* `hosting`: Provides your your `domain` and `port`. It can also be ran using a unix `socket`. Optional `SSL` (only if run directly) requires certificates. In case of using a reverse proxy (nginx or similar), setup `hosting_url` and `hosting_websocket_url`.
 * `login`: Specifies you GMs register and login to your VTT. If type is `""` the developer login is enabled. Mostly use your Patreon API-Keys here.
 * `notify`: Specifies how and who is notified about exceptions. If `type` is `""` bottle will catch all exceptions and write to the standard output. Mostly configurate an E-Mail-Box here (**Note:** googlemail-addresses require to disable some security options in order to allow login via a python script)
 
