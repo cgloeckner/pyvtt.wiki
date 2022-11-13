@@ -4,11 +4,7 @@ You are here in order to run your own VTT instance. This documentation is based 
 
 ## Requirements
 
-Make sure to install python3 and the following modules (e.g. via pip):
-```
-bottle gevent gevent-websocket patreon pony psutil pillow webtest emoji-country-flag pytest google-auth-oauthlib google-api-python-client
-```
-**Note:** Installing `webtest` and `pytest` are optional (only necessary for unit testing during development).
+Use `requirements.txt` to setup python.
 
 ## Settings
 
@@ -49,11 +45,16 @@ Here is an example for a `settings.json`:
 		"hosting_websocket_url": "wss://primary.my-vtt.com/websocket"
 	},
 	"login": {
-		"type": "patreon",
-		"client_id": "see-patreons-oauth-docs-for-more",
-		"client_secret": "especially-this-one-is-pretty-secret",
-		"whitelist": [],
-		"min_pledge": 0
+		"type": "auth0",
+		"domain": "example.eu.auth0.com",
+		"client_id": "xxxx..",
+		 "client_secret": "xxxxxx...",
+		"icons": {
+			"google": "https://www.google.com/favicon.ico",
+			"discord": "https://assets-global.website-files.com/6257adef93867e50d84d30e2/6266bc493fb42d4e27bb8393_847541504914fd33810e70a0ea73177e.ico",
+			"patreon": "https://c5.patreon.com/external/favicon/favicon.ico",
+			"auth0": "https://cdn.auth0.com/website/new-homepage/dark-favicon.png"
+		}
 	},
 	"notify": {
 		"type": "email",
